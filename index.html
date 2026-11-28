@@ -3,598 +3,429 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ethio PAYchat Ads — የኢትዮጵያ የቴሌግራም ቻናል ማስታወቂያ መግዣ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Ethio PAYchat Ads — Telegram Channel Directory</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Ethiopic', sans-serif; }
-    body { background: #f5f6f8; color: #111827; padding-bottom: 84px; line-height: 1.55; }
-    a { text-decoration: none; }
-    header { background: #ffffff; padding: 12px 16px; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; color: #111827; }
-    .brand-icon { width: 28px; height: 28px; border-radius: 50%; background: #5b46f6; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-    .brand span { color: #5b46f6; }
-    .btn-open-top { background: #5b46f6; color: #fff; padding: 8px 16px; border-radius: 99px; font-weight: 700; font-size: 13px; }
-    .tab-page { display: none; max-width: 640px; margin: 0 auto; padding: 14px; }
-    .tab-page.active { display: block; }
-    .white-box { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
-    .bonus-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .bonus-left { display: flex; gap: 12px; align-items: center; }
-    .gift-icon { width: 42px; height: 42px; border-radius: 12px; background: #eef2ff; color: #5b46f6; display: flex; align-items: center; justify-content: center; font-size: 20px; }
-    .btn-purple-full { display: block; width: 100%; background: #5b46f6; color: #fff; text-align: center; padding: 13px; border-radius: 12px; font-weight: 700; font-size: 15px; border: none; cursor: pointer; }
-    .trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
-    .trust-pill { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 8px 6px; text-align: center; font-size: 11px; font-weight: 700; color: #374151; }
-    .trust-pill span { display: block; font-size: 15px; margin-bottom: 2px; }
-    .accordion-row { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 13px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; font-size: 14px; color: #1f2937; }
-    .accordion-body { display: none; background: #ffffff; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 14px 14px; padding: 14px 16px; margin-top: -14px; margin-bottom: 12px; font-size: 13px; color: #4b5563; }
-
-    /* Region Toggle Bar (Ethiopia Main + Other Countries) */
-    .region-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 6px; margin-bottom: 12px; }
-    .reg-btn { background: transparent; border: none; padding: 11px 10px; border-radius: 12px; font-size: 13px; font-weight: 800; color: #4b5563; cursor: pointer; transition: 0.2s; }
-    .reg-btn.active { background: #5b46f6; color: #ffffff; box-shadow: 0 2px 8px rgba(91,70,246,0.28); }
-    .global-card-banner { display: none; background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%); border: 1px solid #c7d2fe; border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
-    .global-card-banner.show { display: block; }
-
-    .search-wrap { position: relative; margin-bottom: 12px; }
-    .search-input { width: 100%; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 12px 16px; font-size: 14px; color: #111827; }
-    .browse-card-block { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 12px; margin-bottom: 12px; }
-    .cat-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; border-bottom: 1px solid #f3f4f6; margin-bottom: 12px; }
-    .cat-scroll::-webkit-scrollbar { display: none; }
-    .cat-tab { background: #f8fafc; border: 1px solid #e5e7eb; color: #374151; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; display: flex; align-items: center; gap: 6px; }
-    .cat-tab.active { background: #5b46f6; border-color: #5b46f6; color: #ffffff; }
-    .monetize-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .monetize-row h4 { font-size: 14px; font-weight: 800; color: #111827; }
-    .monetize-row p { font-size: 12px; color: #6b7280; }
-    .btn-list-ch { background: #5b46f6; color: #fff; padding: 9px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap; border: none; cursor: pointer; }
-    .select-box { width: 100%; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 12px 16px; font-size: 14px; font-weight: 700; color: #1f2937; margin-bottom: 10px; appearance: auto; }
-    .ch-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 16px; margin-bottom: 12px; }
-    .ch-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-    .ch-left { display: flex; gap: 12px; align-items: center; }
-    .ch-avatar { width: 46px; height: 46px; border-radius: 50%; background: #1e1b4b; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; overflow: hidden; flex-shrink: 0; }
-    .ch-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .verified-row { display: flex; gap: 6px; align-items: center; margin-bottom: 3px; }
-    .v-badge { background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
-    .ch-title { font-size: 16px; font-weight: 800; color: #111827; }
-    .ch-handle { font-size: 12px; color: #6b7280; }
-    .tag-row { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
-    .gray-tag { background: #f3f4f6; color: #374151; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 8px; }
-    .stats-grid { background: #f8fafc; border-radius: 12px; padding: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .st-val { font-size: 15px; font-weight: 800; color: #111827; }
-    .st-lbl { font-size: 11px; color: #6b7280; }
-    .price-text { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
-    .price-text span { font-size: 13px; color: #6b7280; font-weight: 600; }
-    .btn-add-cart { width: 100%; background: #5b46f6; color: #fff; border: none; padding: 11px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; margin-bottom: 8px; }
-    .btn-add-cart.added { background: #16a34a; }
-    .btn-details { width: 100%; background: #f8fafc; color: #374151; border: 1px solid #e5e7eb; padding: 9px; border-radius: 12px; font-weight: 600; font-size: 13px; cursor: pointer; }
-    .guide-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-    .g-pill { background: #ffffff; border: 1px solid #e5e7eb; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; color: #374151; cursor: pointer; }
-    .guide-item { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; }
-    .guide-item h4 { font-size: 15px; font-weight: 800; margin-bottom: 4px; color: #111827; }
-    .guide-item p { font-size: 13px; color: #6b7280; }
-    .article-box { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
-    .btn-back-guides { background: #eef2ff; color: #5b46f6; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; margin-bottom: 14px; }
-    .article-box h3 { font-size: 19px; font-weight: 800; margin-bottom: 10px; }
-    .article-box p { font-size: 14px; color: #374151; margin-bottom: 12px; }
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(17,24,39,0.6); z-index: 300; align-items: center; justify-content: center; padding: 16px; }
-    .modal-card { background: #ffffff; border-radius: 20px; max-width: 440px; width: 100%; padding: 22px; max-height: 85vh; overflow-y: auto; }
-    .step-mini { background: #f8fafc; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 13px; }
-    .official-section { text-align: center; margin-top: 28px; padding-top: 20px; border-top: 1px solid #e5e7eb; }
-    .official-title { font-size: 14px; font-weight: 700; color: #6b7280; margin-bottom: 14px; }
-    .official-link { display: flex; align-items: center; justify-content: center; gap: 8px; color: #1f2937; font-weight: 700; font-size: 15px; padding: 10px 0; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-around; padding: 8px 0; z-index: 200; }
-    .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #6b7280; font-size: 12px; font-weight: 600; cursor: pointer; padding: 5px 22px; border-radius: 12px; position: relative; }
-    .nav-btn.active { background: #eef2ff; color: #5b46f6; font-weight: 800; }
-    .badge-cnt { position: absolute; top: 2px; right: 14px; background: #5b46f6; color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 99px; }
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+    header {
+      background: linear-gradient(135deg, #0284c7, #1e293b);
+      padding: 20px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { font-size: 1.4rem; margin-bottom: 6px; }
+    header p { font-size: 0.9rem; color: #e2e8f0; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+    .search-box {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .stats-bar {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .card:hover { background: var(--card-hover); transform: translateY(-2px); }
+    .card-top { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+    .avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: #334155; object-fit: cover; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: bold; font-size: 1.1rem; color: var(--accent);
+    }
+    .title-wrap h3 { font-size: 1rem; margin-bottom: 3px; word-break: break-word; }
+    .username { font-size: 0.82rem; color: var(--accent); }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      margin-top: 4px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.5);
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .metric span { display: block; font-size: 0.72rem; color: var(--muted); }
+    .metric strong { font-size: 0.9rem; }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .price { font-weight: 700; color: var(--accent-2); font-size: 1rem; }
+    .detail-btn {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    /* Modal Styles */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      position: relative;
+    }
+    .close-btn {
+      position: absolute; top: 14px; right: 14px;
+      background: #334155; color: var(--text);
+      border: none; width: 32px; height: 32px;
+      border-radius: 50%; font-size: 1.1rem; cursor: pointer;
+    }
+    .modal-desc {
+      background: rgba(15, 23, 42, 0.6);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+      margin: 14px 0;
+      white-space: pre-wrap;
+    }
+    .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+    .btn-primary {
+      flex: 1; padding: 12px; border-radius: 10px; border: none;
+      background: var(--accent-2); color: #0f172a;
+      font-weight: 700; cursor: pointer; text-align: center; text-decoration: none;
+    }
+    .btn-secondary {
+      flex: 1; padding: 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #334155; color: var(--text);
+      font-weight: 600; cursor: pointer; text-align: center; text-decoration: none;
+    }
+    .cart-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #0284c7; color: #fff;
+      padding: 12px 16px;
+      display: none; justify-content: space-between; align-items: center;
+      z-index: 900;
+    }
+    .cart-bar.visible { display: flex; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand"><div class="brand-icon">⚡</div> Ethio <span>PAYchat Ads</span></div>
-    <a href="https://paychat.info/a/escf_8556328355" class="btn-open-top">PAYchat ክፈት</a>
+    <h1>📢 Ethio PAYchat Ads Directory</h1>
+    <p>የኢትዮጵያ እና ዓለም አቀፍ የቴሌግራም ቻናሎች ማስታወቂያ ማውጫ</p>
   </header>
 
-  <div id="page-browse" class="tab-page active">
-    <div class="white-box">
-      <div class="bonus-header">
-        <div class="bonus-left">
-          <div class="gift-icon">🎁</div>
-          <div>
-            <div style="font-size:11px; font-weight:700; color:#6b7280;">ለአዲስ አባላት</div>
-            <div style="font-size:15px; font-weight:800;">ለመጀመሪያ ማስታወቂያ $30 ያግኙ</div>
-          </div>
+  <div class="container">
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="🔍 ቻናል ይፈልጉ (በስም፣ በምድብ ወይም በUsername)..." />
+      <div class="tabs">
+        <button class="tab-btn active" id="tabEthio" onclick="switchTab('ethio')">🇪🇹 ኢትዮጵያ (Ethiopia)</button>
+        <button class="tab-btn" id="tabGlobal" onclick="switchTab('global')">🌍 ሌሎች ሀገራት (Global)</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <span id="statusText">⏳ ቻናሎች እየተጫኑ ነው...</span>
+      <span id="countText"></span>
+    </div>
+
+    <div class="grid" id="channelGrid"></div>
+  </div>
+
+  <!-- Detailed Listing Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal()">✕</button>
+      <div class="card-top">
+        <div id="modalAvatarWrap"></div>
+        <div class="title-wrap">
+          <h2 id="modalTitle" style="font-size:1.2rem;"></h2>
+          <div class="username" id="modalUsername"></div>
+          <span class="badge" id="modalCategory"></span>
         </div>
       </div>
-      <a href="https://paychat.info/a/escf_8556328355" class="btn-purple-full">ይመዝገቡ እና $30 ያግኙ</a>
-    </div>
 
-    <div class="trust-strip">
-      <div class="trust-pill"><span>🛡️</span>100% Escrow ዋስትና</div>
-      <div class="trust-pill"><span>💸</span>0% ተጨማሪ ኮሚሽን</div>
-      <div class="trust-pill"><span>⚡</span>በUSDT ፈጣን ክፍያ</div>
-    </div>
-
-    <div class="accordion-row" onclick="toggleAcc('help-acc')">
-      <span>❓ እገዛ ይፈልጋሉ? (እንዴት ይሰራል?)</span><span>⌄</span>
-    </div>
-    <div class="accordion-body" id="help-acc">
-      የሚፈልጓቸውን የኢትዮጵያ ወይም የሌሎች ሀገራት ቻናሎች መርጠው «Add to cart» ያድርጉ፤ ከዚያም Cart ውስጥ ገብተው «Create Ad in PAYchat →» ሲነኩ PAYchat Mini App-ኡን በቀጥታ ከፍቶ ዋጋውን አስልቶ ማስታወቂያዎን ያስጽፍዎታል።
-    </div>
-
-    <div class="accordion-row" onclick="toggleAcc('smart-acc')">
-      <div>
-        <div>⚡ Smart Match — በበጀትዎ ቻናል ይፈልጉ</div>
-        <div style="font-size:12px; font-weight:400; color:#6b7280;">ቻናሎችን ከበጀትዎ ጋር ያዛምዱ።</div>
+      <div class="metrics">
+        <div class="metric"><span>Subscribers</span><strong id="modalSubs">-</strong></div>
+        <div class="metric"><span>Avg Views</span><strong id="modalViews">-</strong></div>
+        <div class="metric"><span>Engagement (ER)</span><strong id="modalEr">-</strong></div>
       </div>
-      <span>⌄</span>
-    </div>
-    <div class="accordion-body" id="smart-acc">
-      <label style="font-weight:700; display:block; margin-bottom:4px;">ከፍተኛ በጀትዎን ያስገቡ (በUSDT):</label>
-      <div style="display:flex; gap:8px;">
-        <input type="number" id="budget-input" placeholder="ለምሳሌ: 10" style="flex:1; padding:8px; border:1px solid #d1d5db; border-radius:8px;">
-        <button onclick="applyBudget()" style="background:#5b46f6; color:#fff; border:none; padding:8px 14px; border-radius:8px; font-weight:700;">ፈልግ</button>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="color:var(--muted); font-size:0.85rem;">Ad Post Price:</span>
+        <span class="price" id="modalPrice" style="font-size:1.2rem;"></span>
       </div>
-    </div>
 
-    <!-- Ethiopia (Main) + Other Countries Switcher -->
-    <div class="region-switch">
-      <button class="reg-btn active" id="reg-et" onclick="setRegion('ET', this)">🇪🇹 ኢትዮጵያ (Main)</button>
-      <button class="reg-btn" id="reg-other" onclick="setRegion('OTHER', this)">🌍 ሌሎች ሀገራት (Global)</button>
-    </div>
+      <div class="modal-desc" id="modalDesc">No description provided.</div>
 
-    <div class="global-card-banner" id="global-banner">
-      <div style="font-size:14px; font-weight:800; color:#1e1b4b; margin-bottom:4px;">🌍 International & Global Channels</div>
-      <p style="font-size:12px; color:#4b5563;">ከኢትዮጵያ ውጪ ያሉ በመቶዎች የሚቆጠሩ ዓለም አቀፍ የቴሌግራም ቻናሎች እዚህ ዝርዝር ውስጥ ተካትተዋል።</p>
-    </div>
-
-    <div class="search-wrap">
-      <input type="text" id="search-input" class="search-input" onkeyup="renderList()" placeholder="🔍 ቻናሎችን ይፈልጉ..." />
-    </div>
-
-    <div class="browse-card-block">
-      <div class="cat-scroll" id="cat-buttons">
-        <button class="cat-tab active" onclick="setCat('all', this)">ሁሉም</button>
+      <div class="modal-actions">
+        <a id="modalTgLink" href="#" target="_blank" class="btn-secondary">🔗 Open Channel</a>
+        <button id="modalAddCart" class="btn-primary">🛒 Add to Cart</button>
       </div>
-      <div class="monetize-row">
-        <div>
-          <h4>የቴሌግራም ቻናል አለዎት? ወደ ገቢ ይቀይሩት!</h4>
-          <p>ቻናልዎን በነጻ ያስመዝግቡና በቀጥታ USDT ያግኙ።</p>
-        </div>
-        <button class="btn-list-ch" onclick="openOwnerModal()">ቻናልዎን ያስመዝግቡ →</button>
-      </div>
-    </div>
-
-    <select id="lang-filter" class="select-box" onchange="renderList()">
-      <option value="ET_ALL">🇪🇹 ሁሉም የኢትዮጵያ ቻናሎች (All Ethiopia)</option>
-      <option value="ET_AM">🇪🇹 የአማርኛ ቻናሎች ብቻ (Amharic only)</option>
-      <option value="OTHER_ALL">🌍 ሌሎች ሀገራት (Global / Other Countries)</option>
-    </select>
-
-    <select id="sort-filter" class="select-box" onchange="renderList()">
-      <option value="rec">የሚመከሩ (Recommended)</option>
-      <option value="low">ዝቅተኛ ዋጋ (Best value)</option>
-      <option value="views">ከፍተኛ እይታ (Most views)</option>
-    </select>
-
-    <h3 style="font-size:18px; font-weight:800; margin:14px 0 10px;">የሚገኙ ቻናሎች <span style="color:#6b7280; font-size:14px;" id="ch-count-label"></span></h3>
-    <div id="api-status" style="font-size:12px; color:#6b7280; margin-bottom:10px;">⏳ ቻናሎችን በመጫን ላይ...</div>
-    <div id="channels-list"></div>
-    <button id="load-more-btn" onclick="loadMore()" style="display:none; width:100%; background:#ffffff; border:1px solid #d1d5db; color:#1f2937; padding:12px; border-radius:12px; font-weight:700; font-size:14px; cursor:pointer; margin-top:8px;">ተጨማሪ ቻናሎችን አሳይ (Load More) ↓</button>
-  </div>
-
-  <div id="page-cart" class="tab-page">
-    <h2 style="font-size:24px; font-weight:800; margin-bottom:14px;">የእርስዎ ቅርጫት (Your cart)</h2>
-    <div id="cart-container"></div>
-  </div>
-
-  <div id="page-guides" class="tab-page">
-    <div id="guides-home">
-      <div class="guide-pills">
-        <button class="g-pill" onclick="openArticle('create')">እንዴት ይሰራል?</button>
-        <button class="g-pill" onclick="openArticle('prices')">ዋጋዎች</button>
-        <button class="g-pill" onclick="openArticle('owners')">ለቻናል ባለቤቶች</button>
-      </div>
-      <div class="guide-item" onclick="openArticle('create')">
-        <div><h4>በPAYchat ላይ ማስታወቂያ እንዴት መፍጠር ይቻላል?</h4><p>ቻናሎችን ወደ Cart አስገብተው «Create Ad in PAYchat →» ሲነኩ Mini App-ኡን በቀጥታ ይከፍታል።</p></div>
-        <span>›</span>
-      </div>
-      <div class="guide-item" onclick="openArticle('owners')">
-        <div><h4>የቴሌግራም ቻናልዎን እንዴት ማስመዝገብ ይችላሉ?</h4><p>በነጻ ተመዝግበው በUSDT ገቢ ያግኙ።</p></div>
-        <span>›</span>
-      </div>
-    </div>
-    <div id="guide-reader" style="display:none;"></div>
-
-    <div class="official-section">
-      <div class="official-title">ኦፊሴላዊ የPAYchat ድጋፍ እና የሶሻል ቻናሎች</div>
-      <a href="https://paychat.info/a/escf_8556328355" class="official-link">✈️ Mini App (@PAYchat_aibot) ↗</a>
-      <a href="https://paychatads.com" target="_blank" class="official-link">🌐 ዋናው ዓለም አቀፍ ገጽ (PAYchat Ads) ↗</a>
-      <a href="https://t.me/paychat_group" class="official-link">💬 ማህበረሰብ (Community) ↗</a>
-      <p style="font-size:12px; color:#9ca3af; margin-top:12px;">© 2026 Ethio PAYchat Ads — Powered by PAYchat Partner API.</p>
     </div>
   </div>
 
-  <div class="modal-bg" id="owner-modal" onclick="if(event.target===this) closeOwnerModal()">
-    <div class="modal-card">
-      <h3>📢 የቴሌግራም ቻናልዎን ያስመዝግቡ</h3>
-      <p>ቻናልዎን በነጻ በማስመዝገብ ማስታወቂያዎችን እየተቀበሉ በቀጥታ <strong>USDT</strong> ያግኙ፦</p>
-      <div class="step-mini"><strong>1. PAYchat ቦት ይክፈቱ፦</strong> @PAYchat_aibot ይክፈቱ።</div>
-      <div class="step-mini"><strong>2. "Add Channel" ይምረጡ፦</strong> ቻናልዎን ያስገቡና ቦቱን Admin ያድርጉት።</div>
-      <div class="step-mini"><strong>3. ዋጋዎን ይወስኑ፦</strong> ለአንድ ማስታወቂያ የሚያስከፍሉትን ዋጋ በUSDT ያስቀምጡ!</div>
-      <a href="https://paychat.info/a/escf_8556328355" class="btn-purple-full" style="margin-top:12px;">አሁኑኑ ቻናልዎን ያስመዝግቡ →</a>
-      <button onclick="closeOwnerModal()" style="width:100%; background:none; border:none; color:#6b7280; font-weight:700; margin-top:10px; cursor:pointer;">ዝጋ</button>
-    </div>
+  <div class="cart-bar" id="cartBar">
+    <span id="cartSummary">🛒 0 channels selected</span>
+    <button onclick="checkoutCart()" style="background:#fff; color:#0f172a; border:none; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer;">Order Now</button>
   </div>
-
-  <div class="modal-bg" id="details-modal" onclick="if(event.target===this) closeDetailsModal()">
-    <div class="modal-card" id="details-modal-body"></div>
-  </div>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="goTab('browse', this)"><span>🏠</span><span>Browse</span></button>
-    <button class="nav-btn" onclick="goTab('cart', this)"><span class="badge-cnt" id="cart-badge">0</span><span>🛒</span><span>Cart</span></button>
-    <button class="nav-btn" onclick="goTab('guides', this)"><span>📖</span><span>Guides</span></button>
-  </nav>
 
   <script>
-    const REF_URL = 'https://paychat.info/a/escf_8556328355';
-    let channels = [];
-    let curRegion = 'ET';
-    let curCat = 'all';
-    let maxBudget = 99999;
-    let visibleLimit = 30;
+    let ethioChannels = [];
+    let globalChannels = [];
+    let currentTab = 'ethio';
     let cart = [];
 
-    const catAmharicMap = {
-      'ent': 'መዝናኛና ሳቅ',
-      'entertainment': 'መዝናኛና ሳቅ',
-      'humor': 'ቀልድና ሳቅ',
-      'news': 'ዜና',
-      'crypto': 'ክሪፕቶ',
-      'biz': 'ንግድ',
-      'business': 'ንግድ',
-      'edu': 'ትምህርት',
-      'education': 'ትምህርት',
-      'tech': 'ቴክኖሎጂ',
-      'life': 'አኗኗር',
-      'sport': '⚽ ስፖርት',
-      'sports': '⚽ ስፖርት'
-    };
-
-    function getCatLabel(rawCat) {
-      if (!rawCat) return 'አጠቃላይ';
-      const key = String(rawCat).trim().toLowerCase();
-      return catAmharicMap[key] || rawCat;
+    function fmtNum(n) {
+      if (!n && n !== 0) return '-';
+      const num = Number(n);
+      if (isNaN(num)) return n;
+      if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+      if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+      return num.toLocaleString();
     }
 
-    function formatNum(n) {
-      if (!n) return "0";
-      if (n >= 1000000) return (n / 1000000).toFixed(1) + "M";
-      if (n >= 1000) return (n / 1000).toFixed(1) + "K";
-      return String(n);
-    }
-
-    function extractPrice(c) {
-      if (c.price && !isNaN(parseFloat(c.price))) return parseFloat(c.price);
-      if (c.prices && typeof c.prices === 'object') {
-        const vals = Object.values(c.prices).map(v => parseFloat(v)).filter(v => !isNaN(v) && v > 0);
-        if (vals.length > 0) return Math.min(...vals);
+    function getField(c, keys, fallback = '') {
+      for (const k of keys) {
+        if (c[k] !== undefined && c[k] !== null && c[k] !== '') return c[k];
       }
-      return 0;
+      return fallback;
     }
 
-    function withRef(url) {
-      if (!url) return REF_URL;
-      if (url.includes('escf_8556328355')) return url;
-      return url.includes('?') ? url + '&ref=escf_8556328355' : url + '?ref=escf_8556328355';
-    }
-
-    function getDirectCheckoutUrl(selectedItems) {
-      if (!selectedItems || selectedItems.length === 0) return REF_URL;
-      const primary = selectedItems[0];
-      return withRef(primary.canonicalUrl || `https://paychat.info/ads/${primary.id}`);
-    }
-
-    function mapChannelItem(c, idx, regionCode) {
-      const members = Number(c.members || c.subscribers || 0);
-      const avgViews = Number(c.avg_views || 0);
-      const err = c.er_percent ? c.er_percent + "%" : (members > 0 ? Math.round((avgViews / members) * 100) + "%" : "—");
-      const rawCat = String(c.category || c.cat || 'General').trim().toLowerCase();
-      const chId = c.id || c.channel_id || `${regionCode}-${idx + 1}`;
-      const countryCode = (c.country || '').toUpperCase();
-      const regionBadge = regionCode === 'ET'
-        ? '🇪🇹 ኢትዮጵያ'
-        : (countryCode && countryCode !== 'GLOBAL' ? `🌍 ${countryCode}` : '🌐 Global');
-
-      return {
-        id: chId,
-        region: regionCode,
-        regionLabel: regionBadge,
-        name: c.title || c.name || "Unnamed Channel",
-        handle: c.username ? (c.username.startsWith("@") ? c.username : "@" + c.username) : "",
-        lang: c.language || c.lang || "en",
-        rawCat: rawCat,
-        catLabel: getCatLabel(rawCat),
-        photo: c.photo_url || "",
-        subs: formatNum(members),
-        avg: formatNum(avgViews),
-        avgRaw: avgViews,
-        err: err,
-        price: extractPrice(c),
-        canonicalUrl: c.canonical_url || `https://paychat.info/ads/${chId}`,
-        metricsHtml: c.metrics_html || "",
-        recentHtml: c.recent_posts_html || ""
-      };
-    }
-
-    async function fetchJsonSafe(path) {
-      const res = await fetch(path + '?v=' + Date.now());
-      const text = await res.text();
-      const jsonStart = text.indexOf('{') !== -1 && (text.indexOf('[') === -1 || text.indexOf('{') < text.indexOf('['))
-        ? text.indexOf('{')
-        : text.indexOf('[');
-      if (jsonStart === -1) return [];
-      const json = JSON.parse(text.slice(jsonStart));
-      return json.channels || json.data || json.items || (Array.isArray(json) ? json : []);
-    }
-
-    function setRegion(reg, btn) {
-      curRegion = reg;
-      visibleLimit = 30;
-      document.querySelectorAll('.reg-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('global-banner').classList.toggle('show', reg === 'OTHER');
-      document.getElementById('lang-filter').value = reg === 'OTHER' ? 'OTHER_ALL' : 'ET_ALL';
-      buildCategoryTabs();
-      renderList();
-    }
-
-    function buildCategoryTabs() {
-      const container = document.getElementById('cat-buttons');
-      const regChannels = channels.filter(c => c.region === curRegion);
-      const uniqueCats = [...new Set(regChannels.map(c => c.rawCat).filter(Boolean))];
-      let html = `<button class="cat-tab active" onclick="setCat('all', this)">ሁሉም (${regChannels.length})</button>`;
-      uniqueCats.forEach(rc => {
-        const count = regChannels.filter(c => c.rawCat === rc).length;
-        const label = getCatLabel(rc);
-        html += `<button class="cat-tab" onclick="setCat('${rc.replace(/'/g, "\\'")}', this)">${label} (${count})</button>`;
-      });
-      curCat = 'all';
-      container.innerHTML = html;
-    }
-
-    async function loadChannels() {
-      const statusEl = document.getElementById('api-status');
+    async function loadData() {
       try {
-        const [rawEt, rawGlobal] = await Promise.all([
-          fetchJsonSafe('./channels.json'),
-          fetchJsonSafe('./global_channels.json').catch(() => [])
+        const [resEt, resGl] = await Promise.all([
+          fetch('channels.json?v=' + Date.now()),
+          fetch('global_channels.json?v=' + Date.now())
         ]);
+        const dataEt = resEt.ok ? await resEt.json() : { channels: [] };
+        const dataGl = resGl.ok ? await resGl.json() : { channels: [] };
 
-        const ethioChannels = rawEt.map((c, idx) => mapChannelItem(c, idx, 'ET'));
-        const globalChannels = rawGlobal.map((c, idx) => mapChannelItem(c, idx, 'OTHER'));
+        ethioChannels = Array.isArray(dataEt) ? dataEt : (dataEt.channels || []);
+        globalChannels = Array.isArray(dataGl) ? dataGl : (dataGl.channels || []);
 
-        channels = [...ethioChannels, ...globalChannels];
-        buildCategoryTabs();
-        statusEl.innerHTML = `✅ ${ethioChannels.length} የኢትዮጵያ + 🌍 ${globalChannels.length} ዓለም አቀፍ ቻናሎች ተጭነዋል።`;
+        document.getElementById('tabEthio').textContent = `🇪🇹 ኢትዮጵያ (${ethioChannels.length})`;
+        document.getElementById('tabGlobal').textContent = `🌍 ሌሎች ሀገራት (${globalChannels.length})`;
+        document.getElementById('statusText').textContent = `✅ ${ethioChannels.length} የኢትዮጵያ + 🌍 ${globalChannels.length} ዓለም አቀፍ ቻናሎች ተጭነዋል።`;
+
         renderList();
       } catch (err) {
-        statusEl.innerHTML = `⏳ ቻናሎችን በመጫን ላይ...`;
+        document.getElementById('statusText').textContent = '⚠️ ዳታውን መጫን አልተቻለም፣ እባክዎ ገጹን Refresh ያድርጉ።';
       }
     }
 
-    function loadMore() {
-      visibleLimit += 30;
-      renderList(true);
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('tabEthio').classList.toggle('active', tab === 'ethio');
+      document.getElementById('tabGlobal').classList.toggle('active', tab === 'global');
+      renderList();
     }
 
-    function renderList(keepLimit = false) {
-      if (!keepLimit) visibleLimit = 30;
-      const q = document.getElementById('search-input').value.toLowerCase();
-      const sort = document.getElementById('sort-filter').value;
-      const langFilter = document.getElementById('lang-filter').value;
-      const box = document.getElementById('channels-list');
-      const moreBtn = document.getElementById('load-more-btn');
-      box.innerHTML = '';
-
-      if (langFilter === 'OTHER_ALL' && curRegion !== 'OTHER') {
-        curRegion = 'OTHER';
-        document.getElementById('reg-et').classList.remove('active');
-        document.getElementById('reg-other').classList.add('active');
-        document.getElementById('global-banner').classList.add('show');
-        buildCategoryTabs();
-      } else if (langFilter !== 'OTHER_ALL' && curRegion !== 'ET') {
-        curRegion = 'ET';
-        document.getElementById('reg-other').classList.remove('active');
-        document.getElementById('reg-et').classList.add('active');
-        document.getElementById('global-banner').classList.remove('show');
-        buildCategoryTabs();
-      }
-
-      let list = channels.filter(c => {
-        const mReg = c.region === curRegion;
-        const mLang = langFilter !== 'ET_AM' || (c.lang && c.lang.toLowerCase().includes('am'));
-        const mCat = curCat === 'all' || c.rawCat === curCat.toLowerCase();
-        const mBudget = c.price <= maxBudget;
-        const mQuery = c.name.toLowerCase().includes(q) || c.handle.toLowerCase().includes(q) || c.catLabel.toLowerCase().includes(q);
-        return mReg && mLang && mCat && mBudget && mQuery;
+    function renderList() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const source = currentTab === 'ethio' ? ethioChannels : globalChannels;
+      const filtered = source.filter(c => {
+        const title = String(getField(c, ['title', 'name'])).toLowerCase();
+        const user = String(getField(c, ['username'])).toLowerCase();
+        const cat = String(getField(c, ['category'])).toLowerCase();
+        return !q || title.includes(q) || user.includes(q) || cat.includes(q);
       });
 
-      if (sort === 'low') list.sort((a, b) => a.price - b.price);
-      if (sort === 'views') list.sort((a, b) => b.avgRaw - a.avgRaw);
-      document.getElementById('ch-count-label').innerText = `(${list.length})`;
+      document.getElementById('countText').textContent = `Showing ${filtered.length} channels`;
+      const grid = document.getElementById('channelGrid');
+      grid.innerHTML = '';
 
-      if (list.length === 0) {
-        box.innerHTML = `<div class="white-box" style="text-align:center; color:#6b7280;">በዚህ ምርጫ ውስጥ ቻናል አልተገኘም።</div>`;
-        moreBtn.style.display = 'none';
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:30px;">ምንም ቻናል አልተገኘም።</p>';
         return;
       }
 
-      const slice = list.slice(0, visibleLimit);
-      slice.forEach(c => {
-        const added = cart.some(x => String(x.id) === String(c.id));
-        const avatarHtml = c.photo ? `<img src="${c.photo}" alt="">` : c.name.substring(0, 2);
-        box.innerHTML += `
-          <div class="ch-card">
-            <div class="ch-top">
-              <div class="ch-left">
-                <div class="ch-avatar">${avatarHtml}</div>
-                <div>
-                  <div class="verified-row"><span class="v-badge">✔ Verified</span></div>
-                  <div class="ch-title">${c.name}</div>
-                  <div class="ch-handle">${c.handle}</div>
-                </div>
+      filtered.forEach(c => {
+        const title = getField(c, ['title', 'name'], 'Unnamed Channel');
+        const username = getField(c, ['username'], '');
+        const category = getField(c, ['category', 'country'], 'General');
+        const subs = fmtNum(getField(c, ['subscribers', 'members'], 0));
+        const views = fmtNum(getField(c, ['avg_views', 'views'], 0));
+        const er = getField(c, ['er'], '-');
+        const price = getField(c, ['price', 'post_price'], 'N/A');
+        const avatar = getField(c, ['avatar', 'photo', 'image'], '');
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.onclick = () => openDetails(c);
+
+        const avatarHtml = avatar
+          ? `<img src="${avatar}" class="avatar" onerror="this.style.display='none'" />`
+          : `<div class="avatar">${title.charAt(0).toUpperCase()}</div>`;
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              ${avatarHtml}
+              <div class="title-wrap">
+                <h3>${title}</h3>
+                ${username ? `<div class="username">@${username.replace('@','')}</div>` : ''}
+                <span class="badge">${category}</span>
               </div>
             </div>
-            <div class="tag-row">
-              <span class="gray-tag">${c.catLabel}</span>
-              <span class="gray-tag">${c.regionLabel}</span>
+            <div class="metrics">
+              <div class="metric"><span>Members</span><strong>${subs}</strong></div>
+              <div class="metric"><span>Views</span><strong>${views}</strong></div>
+              <div class="metric"><span>ER</span><strong>${er !== '-' ? er + '%' : '-'}</strong></div>
             </div>
-            <div class="stats-grid">
-              <div><div class="st-val">${c.subs}</div><div class="st-lbl">Subscribers</div></div>
-              <div><div class="st-val">${c.avg}</div><div class="st-lbl">Avg. views</div></div>
-              <div><div class="st-val">${c.err}</div><div class="st-lbl">Reach / ERR</div></div>
-            </div>
-            <div class="price-text">${c.price.toFixed(2)} <span>USDT</span></div>
-            <button class="btn-add-cart ${added ? 'added' : ''}" onclick="toggleCart('${c.id}')">
-              ${added ? '✓ ቅርጫት ውስጥ ገብቷል (Cart ይመልከቱ)' : '🛒 Add to cart (ወደ ቅርጫት ጨምር)'}
-            </button>
-            <button class="btn-details" onclick="openDetails('${c.id}')">📊 ዝርዝር መረጃ (Analytics & posts)</button>
+          </div>
+          <div class="card-footer">
+            <span class="price">${price !== 'N/A' ? '$' + price : 'Contact'}</span>
+            <button class="detail-btn" type="button">View Details ›</button>
           </div>
         `;
+        grid.appendChild(card);
       });
+    }
 
-      if (list.length > visibleLimit) {
-        moreBtn.style.display = 'block';
-        moreBtn.innerText = `ተጨማሪ ቻናሎችን አሳይ (${list.length - visibleLimit} ይቀራሉ) ↓`;
+    function openDetails(c) {
+      const title = getField(c, ['title', 'name'], 'Unnamed Channel');
+      const username = getField(c, ['username'], '');
+      const category = getField(c, ['category', 'country'], 'General');
+      const subs = fmtNum(getField(c, ['subscribers', 'members'], 0));
+      const views = fmtNum(getField(c, ['avg_views', 'views'], 0));
+      const er = getField(c, ['er'], '-');
+      const price = getField(c, ['price', 'post_price'], 'N/A');
+      const desc = getField(c, ['description'], 'No additional description provided for this channel.');
+      const avatar = getField(c, ['avatar', 'photo', 'image'], '');
+
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalUsername').textContent = username ? '@' + username.replace('@', '') : '';
+      document.getElementById('modalCategory').textContent = category;
+      document.getElementById('modalSubs').textContent = subs;
+      document.getElementById('modalViews').textContent = views;
+      document.getElementById('modalEr').textContent = er !== '-' ? er + '%' : '-';
+      document.getElementById('modalPrice').textContent = price !== 'N/A' ? '$' + price : 'Contact for price';
+      document.getElementById('modalDesc').textContent = desc;
+
+      document.getElementById('modalAvatarWrap').innerHTML = avatar
+        ? `<img src="${avatar}" class="avatar" style="width:56px;height:56px;" onerror="this.style.display='none'" />`
+        : `<div class="avatar" style="width:56px;height:56px;">${title.charAt(0).toUpperCase()}</div>`;
+
+      const tgLink = document.getElementById('modalTgLink');
+      if (username) {
+        tgLink.href = 'https://t.me/' + username.replace('@', '');
+        tgLink.style.display = 'inline-block';
       } else {
-        moreBtn.style.display = 'none';
+        tgLink.style.display = 'none';
       }
+
+      document.getElementById('modalAddCart').onclick = () => {
+        cart.push({ title, price });
+        updateCartBar();
+        closeModal();
+      };
+
+      document.getElementById('detailModal').classList.add('open');
     }
 
-    function openDetails(id) {
-      const c = channels.find(x => String(x.id) === String(id));
-      if (!c) return;
-      const body = document.getElementById('details-modal-body');
-      body.innerHTML = `
-        <h3 style="font-size:18px; font-weight:800; margin-bottom:6px;">${c.name}</h3>
-        <p style="font-size:13px; color:#6b7280; margin-bottom:12px;">${c.handle} • ዋጋ: <strong>${c.price.toFixed(2)} USDT</strong></p>
-        ${c.metricsHtml ? `<div style="margin-bottom:12px;">${c.metricsHtml}</div>` : ''}
-        ${c.recentHtml ? `<div style="margin-bottom:12px;">${c.recentHtml}</div>` : `<p style="font-size:13px;">ተከታዮች: ${c.subs} | አማካይ እይታ: ${c.avg}</p>`}
-        <button class="btn-purple-full" onclick="closeDetailsModal()">ዝጋ</button>
-      `;
-      document.getElementById('details-modal').style.display = 'flex';
-    }
-    function closeDetailsModal() { document.getElementById('details-modal').style.display = 'none'; }
-
-    function clearCart() {
-      cart = [];
-      document.getElementById('cart-badge').innerText = 0;
-      renderList(true);
-      renderCart();
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('open');
     }
 
-    function renderCart() {
-      const box = document.getElementById('cart-container');
-      if (cart.length === 0) {
-        box.innerHTML = `
-          <div class="white-box" style="text-align:center; padding:32px 16px;">
-            <div style="font-size:34px; margin-bottom:8px;">🛒</div>
-            <h3 style="font-size:18px; font-weight:800; margin-bottom:6px;">ቅርጫትዎ ባዶ ነው</h3>
-            <p style="font-size:13px; color:#6b7280; margin-bottom:16px;">ማስታወቂያ ለመጀመር ቻናሎችን ይምረጡ።</p>
-            <button class="btn-purple-full" style="max-width:220px; margin:0 auto;" onclick="goTab('browse', document.querySelectorAll('.nav-btn')[0])">ቻናሎችን ይመልከቱ</button>
-          </div>
-        `;
-        return;
-      }
-      const checkoutUrl = getDirectCheckoutUrl(cart);
-      let html = `
-        <p style="font-size:13px; color:#4b5563; margin-bottom:12px;">የመረጧቸውን ቻናሎች ያረጋግጡና ወደ PAYchat Mini App በመቀጠል ማስታወቂያዎን ይፍጠሩ።</p>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <strong style="font-size:15px;">${cart.length} ከ 50 ቻናሎች ተመርጠዋል</strong>
-          <button onclick="clearCart()" style="background:none; border:none; color:#5b46f6; font-weight:700; font-size:13px; cursor:pointer;">Clear cart</button>
-        </div>
-      `;
-      html += cart.map(i => `
-        <div class="white-box" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <div class="ch-avatar" style="width:40px; height:40px; font-size:13px;">${i.photo ? `<img src="${i.photo}" alt="">` : i.name.substring(0,2)}</div>
-            <div>
-              <strong style="font-size:15px;">${i.name}</strong>
-              <div style="font-size:12px; color:#6b7280;">24h · ${i.price.toFixed(2)} USDT</div>
-            </div>
-          </div>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <a href="${withRef(i.canonicalUrl)}" target="_blank" style="background:#eef2ff; color:#5b46f6; padding:7px 10px; border-radius:8px; font-weight:700; font-size:12px;">ክፈት →</a>
-            <button onclick="toggleCart('${i.id}')" style="background:#fee2e2; color:#b91c1c; border:none; padding:7px 10px; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;">🗑️</button>
-          </div>
-        </div>
-      `).join('');
-
-      html += `
-        <p style="font-size:13px; color:#4b5563; margin:12px 0;">PAYchat ከክፍያ በፊት የመጨረሻውን ዋጋ እና መገኘት ያረጋግጣል።</p>
-        <a href="${checkoutUrl}" target="_blank" class="btn-purple-full" style="margin-bottom:10px;">Create Ad in PAYchat →</a>
-        <button onclick="goTab('browse', document.querySelectorAll('.nav-btn')[0])" style="width:100%; background:#ffffff; border:1px solid #e5e7eb; color:#111827; padding:11px; border-radius:12px; font-weight:700; font-size:14px; cursor:pointer; margin-bottom:10px;">+ Add more channels</button>
-      `;
-      box.innerHTML = html;
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'detailModal') closeModal();
     }
 
-    function toggleCart(id) {
-      const item = channels.find(x => String(x.id) === String(id));
-      const idx = cart.findIndex(x => String(x.id) === String(id));
-      if (idx > -1) cart.splice(idx, 1);
-      else if (item) cart.push(item);
-      document.getElementById('cart-badge').innerText = cart.length;
-      renderList(true);
-      renderCart();
+    function updateCartBar() {
+      const bar = document.getElementById('cartBar');
+      bar.classList.toggle('visible', cart.length > 0);
+      document.getElementById('cartSummary').textContent = `🛒 ${cart.length} channel(s) selected`;
     }
 
-    function setCat(cat, btn) {
-      curCat = cat;
-      maxBudget = 99999;
-      document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderList();
+    function checkoutCart() {
+      const names = cart.map(i => `• ${i.title} ($${i.price})`).join('\n');
+      const msg = encodeURIComponent(`Hello! I want to book ads on these channels:\n${names}`);
+      window.open(`https://t.me/PAYchat_aibot?text=${msg}`, '_blank');
     }
 
-    function applyBudget() {
-      maxBudget = parseFloat(document.getElementById('budget-input').value) || 99999;
-      renderList();
-    }
-
-    function toggleAcc(id) {
-      const el = document.getElementById(id);
-      el.style.display = el.style.display === 'block' ? 'none' : 'block';
-    }
-
-    function openOwnerModal() { document.getElementById('owner-modal').style.display = 'flex'; }
-    function closeOwnerModal() { document.getElementById('owner-modal').style.display = 'none'; }
-
-    const guideArticles = {
-      create: { title: "በPAYchat ላይ ማስታወቂያ እንዴት መፍጠር ይቻላል?", body: `<p>1. ቻናሎችን ይምረጡ እና ወደ Cart ይጨምሩ።<br>2. Cart ውስጥ ገብተው «Create Ad in PAYchat →» ሲነኩ PAYchat Mini App-ኡን በቀጥታ ይከፍታል።<br>3. ማስታወቂያዎን ጽፈው በUSDT Escrow ይክፈሉ።</p>` },
-      prices: { title: "የማስታወቂያ ዋጋዎች (0% Fee)", body: `<p>በEthio PAYchat Ads ላይ 0% ተጨማሪ ኮሚሽን ነው። የቻናሉ ባለቤት ያስቀመጠውን ቀጥተኛ ዋጋ ብቻ ይከፍላሉ።</p>` },
-      owners: { title: "ለቻናል ባለቤቶች", body: `<p>ቻናልዎን በ@PAYchat_aibot ላይ በነጻ በማስመዝገብ በቀጥታ USDT ገቢ ያግኙ።</p>` }
-    };
-
-    function openArticle(key) {
-      const art = guideArticles[key];
-      document.getElementById('guides-home').style.display = 'none';
-      const reader = document.getElementById('guide-reader');
-      reader.style.display = 'block';
-      reader.innerHTML = `<div class="article-box"><button class="btn-back-guides" onclick="closeArticle()">← ተመለስ</button><h3>${art.title}</h3>${art.body}</div>`;
-    }
-    function closeArticle() {
-      document.getElementById('guide-reader').style.display = 'none';
-      document.getElementById('guides-home').style.display = 'block';
-    }
-
-    function goTab(name, btn) {
-      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + name).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      if (name === 'cart') renderCart();
-    }
-
-    loadChannels();
+    document.getElementById('searchInput').addEventListener('input', renderList);
+    loadData();
   </script>
 </body>
 </html>
