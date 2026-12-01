@@ -50,7 +50,7 @@
     .ch-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 16px; margin-bottom: 12px; }
     .ch-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
     .ch-left { display: flex; gap: 12px; align-items: center; }
-    .ch-avatar { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #5b46f6, #1e1b4b); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; overflow: hidden; flex-shrink: 0; position: relative; }
+    .ch-avatar { width: 46px; height: 46px; border-radius: 50%; background: #1e1b4b; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; overflow: hidden; flex-shrink: 0; }
     .ch-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .verified-row { display: flex; gap: 6px; align-items: center; margin-bottom: 3px; }
     .v-badge { background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
@@ -294,23 +294,29 @@
       return withRef(primary.canonicalUrl || `https://paychat.info/ads/${primary.id}`);
     }
 
-    function handleAvatarError(img, tgPicUrl, fallbackUrl) {
-      if (tgPicUrl && img.dataset.triedTg !== '1') {
-        img.dataset.triedTg = '1';
-        img.src = tgPicUrl;
+    function nextAvatarStep(img) {
+      const step = Number(img.dataset.step || 0);
+      const u = img.dataset.user || '';
+      const fb = img.dataset.fb || '';
+      if (step === 0 && u) {
+        img.dataset.step = '1';
+        img.src = 'https://unavatar.io/telegram/' + encodeURIComponent(u);
+      } else if (step <= 1 && u) {
+        img.dataset.step = '2';
+        img.src = 'https://t.me/i/userpic/320/' + encodeURIComponent(u) + '.jpg';
       } else {
         img.onerror = null;
-        img.src = fallbackUrl;
+        if (fb) img.src = fb;
       }
     }
 
-    function renderAvatar(c, size = 46) {
-      const cleanUser = c.handle ? c.handle.replace('@', '').trim() : '';
-      const tgPic = cleanUser ? `https://t.me/i/userpic/320/${cleanUser}.jpg` : '';
-      const safeName = encodeURIComponent((c.name || 'CH').substring(0, 18));
+    function renderAvatar(c) {
+      const cleanUser = c.handle ? c.handle.replace(/^@/, '').trim() : '';
+      const safeName = encodeURIComponent((c.name || 'CH').substring(0, 16));
       const fallbackAvatar = `https://ui-avatars.com/api/?name=${safeName}&background=5b46f6&color=fff&bold=true&size=128`;
-      const primarySrc = c.photo || tgPic || fallbackAvatar;
-      return `<img src="${primarySrc}" alt="${c.name}" loading="lazy" onerror="handleAvatarError(this, '${tgPic}', '${fallbackAvatar}')">`;
+      const tgDirect = cleanUser ? `https://unavatar.io/telegram/${encodeURIComponent(cleanUser)}` : '';
+      const primarySrc = c.photo || tgDirect || fallbackAvatar;
+      return `<img src="${primarySrc}" data-user="${cleanUser}" data-fb="${fallbackAvatar}" data-step="${c.photo ? '0' : '1'}" alt="" loading="lazy" onerror="nextAvatarStep(this)">`;
     }
 
     function mapChannelItem(c, idx, regionCode) {
@@ -333,7 +339,7 @@
         lang: c.language || c.lang || "en",
         rawCat: rawCat,
         catLabel: getCatLabel(rawCat),
-        photo: c.photo_url || c.photo || c.avatar || "",
+        photo: c.photo_url || c.photo || c.avatar || c.image || "",
         subs: formatNum(members),
         avg: formatNum(avgViews),
         avgRaw: avgViews,
@@ -397,7 +403,7 @@
         statusEl.innerHTML = `✅ ${ethioChannels.length} የኢትዮጵያ + 🌍 ${globalChannels.length} ዓለም አቀፍ ቻናሎች ተጭነዋል።`;
         renderList();
       } catch (err) {
-        statusEl.innerHTML = `⏳ ቻናሎችን በመጫን ላይ...`;
+        statusEl.innerHTML = `⚠️ ቻናሎችን መጫን አልተቻለም። እባክዎ ገጹን Refresh ያድርጉ።`;
       }
     }
 
@@ -413,7 +419,6 @@
       const langFilter = document.getElementById('lang-filter').value;
       const box = document.getElementById('channels-list');
       const moreBtn = document.getElementById('load-more-btn');
-      box.innerHTML = '';
 
       if (langFilter === 'OTHER_ALL' && curRegion !== 'OTHER') {
         curRegion = 'OTHER';
@@ -449,10 +454,11 @@
       }
 
       const slice = list.slice(0, visibleLimit);
+      let cardsHtml = '';
       slice.forEach(c => {
         const added = cart.some(x => String(x.id) === String(c.id));
-        const avatarHtml = renderAvatar(c, 46);
-        box.innerHTML += `
+        const avatarHtml = renderAvatar(c);
+        cardsHtml += `
           <div class="ch-card">
             <div class="ch-top">
               <div class="ch-left">
@@ -481,6 +487,7 @@
           </div>
         `;
       });
+      box.innerHTML = cardsHtml;
 
       if (list.length > visibleLimit) {
         moreBtn.style.display = 'block';
@@ -536,7 +543,7 @@
       html += cart.map(i => `
         <div class="white-box" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
           <div style="display:flex; align-items:center; gap:10px;">
-            <div class="ch-avatar" style="width:40px; height:40px; font-size:13px;">${renderAvatar(i, 40)}</div>
+            <div class="ch-avatar" style="width:40px; height:40px; font-size:13px;">${renderAvatar(i)}</div>
             <div>
               <strong style="font-size:15px;">${i.name}</strong>
               <div style="font-size:12px; color:#6b7280;">24h · ${i.price.toFixed(2)} USDT</div>
