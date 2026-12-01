@@ -28,7 +28,6 @@
     .accordion-row { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 13px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; font-size: 14px; color: #1f2937; }
     .accordion-body { display: none; background: #ffffff; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 14px 14px; padding: 14px 16px; margin-top: -14px; margin-bottom: 12px; font-size: 13px; color: #4b5563; }
 
-    /* Region Toggle Bar (Ethiopia Main + Other Countries) */
     .region-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 6px; margin-bottom: 12px; }
     .reg-btn { background: transparent; border: none; padding: 11px 10px; border-radius: 12px; font-size: 13px; font-weight: 800; color: #4b5563; cursor: pointer; transition: 0.2s; }
     .reg-btn.active { background: #5b46f6; color: #ffffff; box-shadow: 0 2px 8px rgba(91,70,246,0.28); }
@@ -50,7 +49,7 @@
     .ch-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 16px; margin-bottom: 12px; }
     .ch-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
     .ch-left { display: flex; gap: 12px; align-items: center; }
-    .ch-avatar { width: 46px; height: 46px; border-radius: 50%; background: #1e1b4b; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; overflow: hidden; flex-shrink: 0; }
+    .ch-avatar { width: 46px; height: 46px; border-radius: 50%; background: #5b46f6; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; overflow: hidden; flex-shrink: 0; border: 1px solid #e5e7eb; }
     .ch-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .verified-row { display: flex; gap: 6px; align-items: center; margin-bottom: 3px; }
     .v-badge { background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
@@ -135,7 +134,6 @@
       </div>
     </div>
 
-    <!-- Ethiopia (Main) + Other Countries Switcher -->
     <div class="region-switch">
       <button class="reg-btn active" id="reg-et" onclick="setRegion('ET', this)">🇪🇹 ኢትዮጵያ (Main)</button>
       <button class="reg-btn" id="reg-other" onclick="setRegion('OTHER', this)">🌍 ሌሎች ሀገራት (Global)</button>
@@ -296,14 +294,18 @@
 
     function nextAvatarStep(img) {
       const step = Number(img.dataset.step || 0);
+      const id = img.dataset.chid || '';
       const u = img.dataset.user || '';
       const fb = img.dataset.fb || '';
-      if (step === 0 && u) {
+      if (step === 0 && id) {
         img.dataset.step = '1';
-        img.src = 'https://unavatar.io/telegram/' + encodeURIComponent(u);
-      } else if (step <= 1 && u) {
+        img.src = 'https://paychat.info/api/channels/' + id + '/photo';
+      } else if (step === 1 && id) {
         img.dataset.step = '2';
-        img.src = 'https://t.me/i/userpic/320/' + encodeURIComponent(u) + '.jpg';
+        img.src = 'https://paychatads.com/uploads/channels/' + id + '.jpg';
+      } else if (step === 2 && u) {
+        img.dataset.step = '3';
+        img.src = 'https://unavatar.io/telegram/' + encodeURIComponent(u);
       } else {
         img.onerror = null;
         if (fb) img.src = fb;
@@ -312,11 +314,10 @@
 
     function renderAvatar(c) {
       const cleanUser = c.handle ? c.handle.replace(/^@/, '').trim() : '';
-      const safeName = encodeURIComponent((c.name || 'CH').substring(0, 16));
+      const safeName = encodeURIComponent((c.name || 'CH').replace(/[^\w\s\u1200-\u137F]/g, '').trim().substring(0, 14) || 'TG');
       const fallbackAvatar = `https://ui-avatars.com/api/?name=${safeName}&background=5b46f6&color=fff&bold=true&size=128`;
-      const tgDirect = cleanUser ? `https://unavatar.io/telegram/${encodeURIComponent(cleanUser)}` : '';
-      const primarySrc = c.photo || tgDirect || fallbackAvatar;
-      return `<img src="${primarySrc}" data-user="${cleanUser}" data-fb="${fallbackAvatar}" data-step="${c.photo ? '0' : '1'}" alt="" loading="lazy" onerror="nextAvatarStep(this)">`;
+      const primarySrc = c.photo || `https://paychatads.com/api/channels/${c.id}/photo`;
+      return `<img src="${primarySrc}" data-chid="${c.id}" data-user="${cleanUser}" data-fb="${fallbackAvatar}" data-step="${c.photo ? '-1' : '0'}" alt="" loading="lazy" onerror="nextAvatarStep(this)">`;
     }
 
     function mapChannelItem(c, idx, regionCode) {
@@ -330,16 +331,19 @@
         ? '🇪🇹 ኢትዮጵያ'
         : (countryCode && countryCode !== 'GLOBAL' ? `🌍 ${countryCode}` : '🌐 Global');
 
+      let p = c.photo_url || c.photo || c.avatar || c.image || "";
+      if (p && p.startsWith('/')) p = 'https://paychatads.com' + p;
+
       return {
         id: chId,
         region: regionCode,
         regionLabel: regionBadge,
         name: c.title || c.name || "Unnamed Channel",
-        handle: c.username ? (c.username.startsWith("@") ? c.username : "@" + c.username) : "",
+        handle: c.username ? (c.username.startsWith("@") ? c.username : "@" + c.username) : "Telegram channel",
         lang: c.language || c.lang || "en",
         rawCat: rawCat,
         catLabel: getCatLabel(rawCat),
-        photo: c.photo_url || c.photo || c.avatar || c.image || "",
+        photo: p,
         subs: formatNum(members),
         avg: formatNum(avgViews),
         avgRaw: avgViews,
