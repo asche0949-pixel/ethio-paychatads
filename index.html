@@ -236,6 +236,7 @@
   <script>
     const REF_URL = 'https://paychat.info/a/escf_8556328355';
     let channels = [];
+    let livePhotoMap = {};
     let curRegion = 'ET';
     let curCat = 'all';
     let maxBudget = 99999;
@@ -292,32 +293,45 @@
       return withRef(primary.canonicalUrl || `https://paychat.info/ads/${primary.id}`);
     }
 
-    function nextAvatarStep(img) {
-      const step = Number(img.dataset.step || 0);
-      const id = img.dataset.chid || '';
-      const u = img.dataset.user || '';
-      const fb = img.dataset.fb || '';
-      if (step === 0 && id) {
-        img.dataset.step = '1';
-        img.src = 'https://paychat.info/api/channels/' + id + '/photo';
-      } else if (step === 1 && id) {
-        img.dataset.step = '2';
-        img.src = 'https://paychatads.com/uploads/channels/' + id + '.jpg';
-      } else if (step === 2 && u) {
-        img.dataset.step = '3';
-        img.src = 'https://unavatar.io/telegram/' + encodeURIComponent(u);
-      } else {
-        img.onerror = null;
-        if (fb) img.src = fb;
-      }
+    async function syncOfficialPhotos() {
+      try {
+        const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://paychatads.com/');
+        const res = await fetch(proxyUrl);
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        let found = 0;
+
+        doc.querySelectorAll('a[href*="/ads/"]').forEach(link => {
+          const m = (link.getAttribute('href') || '').match(/\/ads\/(\d+)/);
+          if (!m) return;
+          const id = m[1];
+          const card = link.closest('article, div, li') || link.parentElement;
+          const img = card ? card.querySelector('img') : null;
+          if (img) {
+            let src = img.getAttribute('src') || img.getAttribute('data-src') || '';
+            if (src && !src.startsWith('data:')) {
+              if (src.startsWith('/')) src = 'https://paychatads.com' + src;
+              livePhotoMap[id] = src;
+              found++;
+            }
+          }
+        });
+
+        if (found > 0) {
+          channels.forEach(c => {
+            if (livePhotoMap[String(c.id)]) c.photo = livePhotoMap[String(c.id)];
+          });
+          renderList(true);
+        }
+      } catch (e) {}
     }
 
     function renderAvatar(c) {
-      const cleanUser = c.handle ? c.handle.replace(/^@/, '').trim() : '';
       const safeName = encodeURIComponent((c.name || 'CH').replace(/[^\w\s\u1200-\u137F]/g, '').trim().substring(0, 14) || 'TG');
       const fallbackAvatar = `https://ui-avatars.com/api/?name=${safeName}&background=5b46f6&color=fff&bold=true&size=128`;
-      const primarySrc = c.photo || `https://paychatads.com/api/channels/${c.id}/photo`;
-      return `<img src="${primarySrc}" data-chid="${c.id}" data-user="${cleanUser}" data-fb="${fallbackAvatar}" data-step="${c.photo ? '-1' : '0'}" alt="" loading="lazy" onerror="nextAvatarStep(this)">`;
+      const livePic = livePhotoMap[String(c.id)] || c.photo || `https://paychatads.com/storage/channels/${c.id}.jpg`;
+      return `<img src="${livePic}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${fallbackAvatar}'">`;
     }
 
     function mapChannelItem(c, idx, regionCode) {
@@ -406,6 +420,7 @@
         buildCategoryTabs();
         statusEl.innerHTML = `✅ ${ethioChannels.length} የኢትዮጵያ + 🌍 ${globalChannels.length} ዓለም አቀፍ ቻናሎች ተጭነዋል።`;
         renderList();
+        syncOfficialPhotos();
       } catch (err) {
         statusEl.innerHTML = `⚠️ ቻናሎችን መጫን አልተቻለም። እባክዎ ገጹን Refresh ያድርጉ።`;
       }
