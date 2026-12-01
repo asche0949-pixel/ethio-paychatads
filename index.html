@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <title>Ethio PAYchat Ads — የኢትዮጵያ የቴሌግራም ቻናል ማስታወቂያ መግዣ</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -49,8 +50,8 @@
     .ch-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 16px; margin-bottom: 12px; }
     .ch-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
     .ch-left { display: flex; gap: 12px; align-items: center; }
-    .ch-avatar { width: 46px; height: 46px; border-radius: 50%; background: #1e1b4b; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; overflow: hidden; flex-shrink: 0; }
-    .ch-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .ch-avatar { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #5b46f6, #1e1b4b); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; overflow: hidden; flex-shrink: 0; position: relative; }
+    .ch-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .verified-row { display: flex; gap: 6px; align-items: center; margin-bottom: 3px; }
     .v-badge { background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
     .ch-title { font-size: 16px; font-weight: 800; color: #111827; }
@@ -293,6 +294,25 @@
       return withRef(primary.canonicalUrl || `https://paychat.info/ads/${primary.id}`);
     }
 
+    function handleAvatarError(img, tgPicUrl, fallbackUrl) {
+      if (tgPicUrl && img.dataset.triedTg !== '1') {
+        img.dataset.triedTg = '1';
+        img.src = tgPicUrl;
+      } else {
+        img.onerror = null;
+        img.src = fallbackUrl;
+      }
+    }
+
+    function renderAvatar(c, size = 46) {
+      const cleanUser = c.handle ? c.handle.replace('@', '').trim() : '';
+      const tgPic = cleanUser ? `https://t.me/i/userpic/320/${cleanUser}.jpg` : '';
+      const safeName = encodeURIComponent((c.name || 'CH').substring(0, 18));
+      const fallbackAvatar = `https://ui-avatars.com/api/?name=${safeName}&background=5b46f6&color=fff&bold=true&size=128`;
+      const primarySrc = c.photo || tgPic || fallbackAvatar;
+      return `<img src="${primarySrc}" alt="${c.name}" loading="lazy" onerror="handleAvatarError(this, '${tgPic}', '${fallbackAvatar}')">`;
+    }
+
     function mapChannelItem(c, idx, regionCode) {
       const members = Number(c.members || c.subscribers || 0);
       const avgViews = Number(c.avg_views || 0);
@@ -313,7 +333,7 @@
         lang: c.language || c.lang || "en",
         rawCat: rawCat,
         catLabel: getCatLabel(rawCat),
-        photo: c.photo_url || "",
+        photo: c.photo_url || c.photo || c.avatar || "",
         subs: formatNum(members),
         avg: formatNum(avgViews),
         avgRaw: avgViews,
@@ -431,7 +451,7 @@
       const slice = list.slice(0, visibleLimit);
       slice.forEach(c => {
         const added = cart.some(x => String(x.id) === String(c.id));
-        const avatarHtml = c.photo ? `<img src="${c.photo}" alt="">` : c.name.substring(0, 2);
+        const avatarHtml = renderAvatar(c, 46);
         box.innerHTML += `
           <div class="ch-card">
             <div class="ch-top">
@@ -516,7 +536,7 @@
       html += cart.map(i => `
         <div class="white-box" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
           <div style="display:flex; align-items:center; gap:10px;">
-            <div class="ch-avatar" style="width:40px; height:40px; font-size:13px;">${i.photo ? `<img src="${i.photo}" alt="">` : i.name.substring(0,2)}</div>
+            <div class="ch-avatar" style="width:40px; height:40px; font-size:13px;">${renderAvatar(i, 40)}</div>
             <div>
               <strong style="font-size:15px;">${i.name}</strong>
               <div style="font-size:12px; color:#6b7280;">24h · ${i.price.toFixed(2)} USDT</div>
